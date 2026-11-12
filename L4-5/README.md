@@ -14,6 +14,18 @@
   - Test behavior when deleting an object with many/children relationship
   - Test deletion of the object
 
+# Laboratory work 6
+
+Add queries to all classes.
+
+- At least one of them must have arguments.
+- At least one of them must be COS based query.
+  Use dynamic and embedded SQL (both simple and cursor) in methods.
+  Use implicit join (->).
+  Create a trigger and code to trigger it.
+  Change Unique index to IDKEY and run script for creating objects from practice 4. See that the presentation in Globals changed.
+  All methods should make sense
+
 **Used IRIS commands**
 
 - Launch IRIS terminal:\
