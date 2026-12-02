@@ -1,0 +1,19 @@
+ROUTINE DemoSOAP
+  Set client = ##class(SOAPClient.TeacherSOAPServiceSoap).%New()
+
+  Write !!, "Creating Teacher via SOAP Client", !
+  Set newId = client.CreateTeacher("Shevchenko Taras Hryhorovych", "PhD", "Candidate of Science", "Associate Professor")
+  Write "Created Teacher ID: ", newId, !
+  Write "Check from DB via SOAP: ", client.GetTeacherInfo(newId), !
+
+  Write !!, "Updating Teacher via SOAP Client", !
+  Set updRes = client.UpdateTeacher(newId, "", "Doctor of Sciences", "Doctor of Science", "Professor")
+  Write "Update result: ", updRes, !
+  Write "Check after update via SOAP: ", client.GetTeacherInfo(newId), !
+
+  Write !!, "Deleting Teacher via SOAP Client", !
+  Set delRes = client.DeleteTeacher(newId)
+  Write "Delete result: ", delRes, !
+  Write "Check after delete via SOAP: ", client.GetTeacherInfo(newId), !
+
+  Quit

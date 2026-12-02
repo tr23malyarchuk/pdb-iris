@@ -1,0 +1,154 @@
+ROUTINE DocStorage
+  // 1. Clear previous collections before re-running if exist
+  Try { Do ##class(%DocDB.Database).%DropDatabase("Teachers") } Catch {}
+  Try { Do ##class(%DocDB.Database).%DropDatabase("Courses") } Catch {}
+
+  // 2. Create normalized collections (Teachers and Courses)
+  Set dbTeachers = ##class(%DocDB.Database).%CreateDatabase("Teachers")
+  Set dbCourses = ##class(%DocDB.Database).%CreateDatabase("Courses")
+
+  // Collection: Teachers
+  // Embedded object (one-to-one composition): Info (TeacherInfo)
+  Set t1 = {
+        "FullName": "Mykhailova Iryna Yuriivna",
+        "Info": { "Degree": "PhD", "ScienceDegree": "Candidate of Science", "Position": "Associate Professor" },
+        "TargetGroups": ["TP-61mp", "KH-23"]
+    }
+  Set t2 = {
+        "FullName": "Demchyshyn Anatolii Anatoliiovych",
+        "Info": { "Degree": "PhD", "ScienceDegree": "Candidate of Science", "Position": "Associate Professor" },
+        "TargetGroups": ["TP-61mp", "TB-52"]
+    }
+  Set t3 = {
+        "FullName": "Kovalenko Olena Petrivna",
+        "Info": { "Degree": "Doctor of Technical Sciences", "ScienceDegree": "Doctor of Science", "Position": "Professor" },
+        "TargetGroups": ["KH-12", "TP-31"]
+    }
+  Set t4 = {
+        "FullName": "Bondarenko Serhii Ivanovych",
+        "Info": { "Degree": "None", "ScienceDegree": "Master of Science", "Position": "Senior Lecturer" },
+        "TargetGroups": ["TB-22", "KH-42"]
+    }
+
+  Set savedT1 = dbTeachers.%SaveDocument(t1)
+  Set savedT2 = dbTeachers.%SaveDocument(t2)
+  Set savedT3 = dbTeachers.%SaveDocument(t3)
+  Set savedT4 = dbTeachers.%SaveDocument(t4)
+
+  // Collection: Courses
+  // Normalized reference (one-to-many / referenced object): TeacherId
+  // Embedded model (parent-children composition): EnrolledStudents [...]
+  // Embedded object: Info (StudentInfo) inside each student
+  Set c1 = {
+        "Title": "Postrelational Databases",
+        "Credits": 5,
+        "HoursLectures": 36,
+        "HoursPractice": 18,
+        "HoursSelf": 96,
+        "ControlType": "Credit",
+        "TeacherId": (savedT1.%Id()),
+        "ExtraNotes": { "n1": "Complete all 8 laboratory works", "n2": "DBMS: InterSystems IRIS" },
+        "EnrolledStudents": [
+            {
+                "FullName": "Maliarchuk Bohdan Vasylovych",
+                "BioPhoto": "photo_maliarchuk.jpg",
+                "Rating1": 45,
+                "Rating2": 48,
+                "TotalRating": 93,
+                "Info": { "GroupNumber": "TP-61mp", "Specialty": "Software Engineering", "Institute": "FICT", "CourseNumber": 5, "Status": "Studying" }
+            },
+            {
+                "FullName": "Reshetniuk Andrii Mykolaiovych",
+                "BioPhoto": "photo_reshetniuk.jpg",
+                "Rating1": 38,
+                "Rating2": 42,
+                "TotalRating": 80,
+                "Info": { "GroupNumber": "TP-61mp", "Specialty": "Software Engineering", "Institute": "FICT", "CourseNumber": 5, "Status": "Studying" }
+            }
+        ]
+    }
+
+  Set c2 = {
+        "Title": "Visualization of Graphical Data",
+        "Credits": 4,
+        "HoursLectures": 24,
+        "HoursPractice": 24,
+        "HoursSelf": 72,
+        "ControlType": "Credit",
+        "TeacherId": (savedT2.%Id()),
+        "ExtraNotes": { "n1": "At least 60% score for each lab" },
+        "EnrolledStudents": [
+            {
+                "FullName": "Shevchenko Mariia Oleksandrivna",
+                "BioPhoto": "photo_shevchenko.jpg",
+                "Rating1": 47,
+                "Rating2": 49,
+                "TotalRating": 96,
+                "Info": { "GroupNumber": "TP-61mp", "Specialty": "Software Engineering", "Institute": "FICT", "CourseNumber": 5, "Status": "Studying" }
+            }
+        ]
+    }
+
+  Set c3 = {
+        "Title": "Machine Learning",
+        "Credits": 6,
+        "HoursLectures": 36,
+        "HoursPractice": 36,
+        "HoursSelf": 108,
+        "ControlType": "Exam",
+        "TeacherId": (savedT3.%Id()),
+        "ExtraNotes": { "n1": "Final project defense required", "n2": "Language: Python" },
+        "EnrolledStudents": [
+            {
+                "FullName": "Melnyk Dmytro Volodymyrovych",
+                "BioPhoto": "photo_melnyk.jpg",
+                "Rating1": 30,
+                "Rating2": 35,
+                "TotalRating": 65,
+                "Info": { "GroupNumber": "KH-12", "Specialty": "Computer Science", "Institute": "FICT", "CourseNumber": 3, "Status": "AcademicBreak" }
+            }
+        ]
+    }
+
+  Set c4 = {
+        "Title": "Computer Networks",
+        "Credits": 5,
+        "HoursLectures": 32,
+        "HoursPractice": 16,
+        "HoursSelf": 102,
+        "ControlType": "Exam",
+        "TeacherId": (savedT4.%Id()),
+        "ExtraNotes": { "n1": "Cisco Packet Tracer simulations" },
+        "EnrolledStudents": [
+            {
+                "FullName": "Kravchenko Olena Serhiivna",
+                "BioPhoto": "photo_kravchenko.jpg",
+                "Rating1": 44,
+                "Rating2": 46,
+                "TotalRating": 90,
+                "Info": { "GroupNumber": "TB-22", "Specialty": "Cybersecurity", "Institute": "ITS", "CourseNumber": 2, "Status": "Studying" }
+            }
+        ]
+    }
+
+  Do dbCourses.%SaveDocument(c1)
+  Do dbCourses.%SaveDocument(c2)
+  Do dbCourses.%SaveDocument(c3)
+  Do dbCourses.%SaveDocument(c4)
+
+  // Deleting all documents from all collections using %KillExtent() method
+  Write !!, "Collection: Teachers", !
+  Do PrintCollection(dbTeachers)
+
+  Write !!, "Collection: Courses", !
+  Do PrintCollection(dbCourses)
+
+  Quit
+
+PrintCollection(db)
+  Set res = db.%FindDocuments()
+  Set iter = res.content.%GetIterator()
+  While iter.%GetNext(.key, .doc) {
+    Write "Doc #", (key + 1), ": ", doc.%Get("%Doc"), !
+  }
+  Quit

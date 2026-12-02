@@ -34,11 +34,11 @@ Add queries to all classes.
   `iris terminal IRIS`
 - Compile classes in IRIS terminal:\
   ```
-  do $system.OBJ.ImportDir("C:\Users\Bohdan\Software\PDB\L4-5\Classes", "*.cls", "ck", , 1)
+  do $system.OBJ.ImportDir("C:\Users\Bohdan\Software\PDB\L4-8\Classes", "*.cls", "ck", , 1)
   ```
 - Compile routines:\
   ```
-  do $system.OBJ.ImportDir("C:\Users\Bohdan\Software\PDB\L4-5\Routines", "*.mac", "ck", , 1)
+  do $system.OBJ.ImportDir("C:\Users\Bohdan\Software\PDB\L4-8\Routines", "*.mac", "ck", , 1)
   ```
 - Run routines:\
   `do ^Seed`\
@@ -46,5 +46,19 @@ Add queries to all classes.
 
 - Compile tests:\
   ```
-  do $system.OBJ.Load("C:\Users\Bohdan\Software\PDB\L4-5\Tests\CourseSuite\CourseTests.cls", "ck")
+  do $system.OBJ.Load("C:\Users\Bohdan\Software\PDB\L4-8\Tests\CourseSuite\CourseTests.cls", "ck")
   ```
+
+# Laboratory work 7
+
+- Run Document Storage routine:\
+
+  ```
+  do ^DocStorage
+  ```
+
+# Laboratory work 8
+
+- Open webpage: http://localhost:52773/csp/user/teachers.csp
+- JSON health-check: http://localhost:52773/api/teachers/teachers
+- Check WSDL (document tree): http://localhost:52773/csp/user/Web.TeacherSOAP.cls?WSDL
